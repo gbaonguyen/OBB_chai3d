@@ -108,6 +108,16 @@ To turn Local Search on or off:
 detector->m_useNeighbors = false;   // always search the whole tree
 ```
 
+## Patching CHAI3D (Optional)
+
+`patches/chai3d-3.3.0-obb.patch` adds the OBB detector directly to the CHAI3D 3.3.0 source, including a `cMesh::createOBBCollisionDetector()` method. It contains its own copy of the OBB code, which differs from the version in `src/` and `include/`.
+
+```bash
+git clone --branch 3.3.0 https://github.com/chai3d/chai3d.git
+cd chai3d
+git apply /path/to/OBB_chai3d/patches/chai3d-3.3.0-obb.patch
+```
+
 ## How It Works (Short Version)
 
 1. **Build.** For a group of triangles, collect all vertices, compute the covariance matrix, and find its eigenvectors. These become the box axes. The box is then sized to fit all the points.
